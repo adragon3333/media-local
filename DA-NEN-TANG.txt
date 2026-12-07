@@ -1,0 +1,31 @@
+MEDIA LOCAL - TINH TRANG KIEM THU
+
+YouTube: luong cu van hoat dong. Da kiem tra lai phan tich va chon dinh dang.
+TikTok: da tai that link nguoi dung gui, video 1080 x 1920, 28 giay,
+co ca hinh va tieng. File da duoc gui qua Chrome vao Downloads.
+Bo chon uu tien luong phat khong duoc danh dau watermarked.
+Khong cat, xoa hoac che logo da nam trong khung hinh goc.
+
+Da them nhan dien va bo xu ly:
+- Douyin: video va album anh, thu nghiem.
+- RedNote: video va album anh, thu nghiem; can link Chia se day du.
+- Bilibili: video qua yt-dlp, chua kiem thu link thuc te.
+- Kuaishou: video tu trang chia se cong khai, thu nghiem.
+- Weibo: video qua yt-dlp, chua kiem thu link thuc te.
+- Instagram: video va album cong khai, thu nghiem.
+- Threads: video va anh/album cua dung bai dang, thu nghiem.
+- Facebook: video/reel cong khai, best effort.
+- Shopee: video san pham, best effort.
+
+Album: tab Anh cho phep tai tung anh hoac tat ca anh thanh ZIP,
+toi da 100 anh / bai. Da kiem tra logic; can link album thuc te de xac nhan.
+Nen tang co the thay doi, chan truy cap an danh hoac yeu cau dang nhap.
+Ung dung khong tu doc cookie hay thong tin dang nhap tu trinh duyet.
+Khong co phan hang Free/Premium hoac gioi han 10 phut cua anh tham chieu.
+
+Bo xu ly: yt-dlp 2026.12.6 va gallery-dl 1.32.22 tu PyPI.
+Nguon tham khao cau truc du lieu cong khai:
+https://github.com/yt-dlp/yt-dlp
+https://github.com/mikf/gallery-dl
+https://github.com/tribixbite/yt-dlp-threads
+https://github.com/Janusilver/multiplatform-downloader

@@ -1,0 +1,24 @@
+YOUTUBE LOCAL
+
+Nhấp đúp 'Mo ung dung.vbs' để mở giao diện. Không cần nhập lệnh terminal.
+Địa chỉ: http://127.0.0.1:8765
+
+Dán link một video và bấm Tải về để xem ảnh bìa, tên và các lựa chọn tải.
+Chọn chất lượng ở tab Video hoặc chọn M4A / MP3 ở tab Âm thanh.
+Bấm Tải về tại dòng mong muốn. Chờ tải và ghép / chuyển đổi.
+Khi hoàn tất, file tự tải qua trình duyệt. Có thể bấm Lưu file để tải lại.
+File thường nằm trong thư mục Downloads của trình duyệt.
+File gốc cũng được lưu trong downloads của ứng dụng.
+Mở 'File đã xử lý trên máy này' để xem các file cũ và mở thư mục ứng dụng.
+Giao diện mới chỉ phân tích một video mỗi lần; playlist dùng link video cụ thể.
+Tiến độ tính riêng cho từng luồng video / âm thanh.
+Lịch sử được lưu trong jobs.json để giữ lại sau khi khởi động lại.
+Video riêng tư, nội dung bị giới hạn và yêu cầu đăng nhập có thể không tải được.
+
+Facebook dùng bộ đọc và tải riêng trong facebook_native.py / facebook_browser.py,
+không gọi yt-dlp hay dịch vụ tải hộ. Xem FACEBOOK-TRUC-TIEP.txt.
+Các nền tảng khác dùng yt-dlp 2026.12.6 và bộ xử lý riêng tùy nền tảng.
+FFmpeg hệ thống dùng để ghép / chuyển đổi; Deno đi kèm cho YouTube.
+Mã download.py và license.md lấy từ:
+https://github.com/pH-7/Download-Simply-Videos-From-YouTube
+Giao diện local bổ sung dùng FilenameLengthLimiter của repo gốc.

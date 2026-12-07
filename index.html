@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Local · Tải video và album ảnh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="#top" aria-label="Media Local, trang chủ">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg>
+    </span>
+    <span>Media Local</span>
+  </a>
+  <nav class="sidenav" aria-label="Điều hướng chính">
+    <a href="#top" class="is-active" data-nav="top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+      <span>Tải nhanh</span>
+    </a>
+    <a href="#channel-box" id="nav-channel" data-nav="channel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Quét kênh TikTok</span>
+    </a>
+    <a href="#history-section" data-nav="history">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Gần đây</span>
+      <span class="navcount" id="active-count" hidden>0</span>
+    </a>
+    <a href="#faq" data-nav="faq">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></svg>
+      <span>Hỏi đáp</span>
+    </a>
+  </nav>
+  <div class="sidebar-spacer"></div>
+  <div class="server-card">
+    <span class="server-status"><span class="live-dot" aria-hidden="true"></span>Đang chạy trên máy</span>
+    <span class="mono dim">127.0.0.1:8765</span>
+  </div>
+  <button type="button" class="locale" aria-label="Ngôn ngữ hiện tại: Tiếng Việt">Tiếng Việt · VI</button>
+</aside>
+
+<main class="content" id="top">
+  <header class="page-head">
+    <div>
+      <div class="kicker">TẢI NHANH</div>
+      <h1>Dán link bất kỳ, phần còn lại để máy lo.</h1>
+    </div>
+    <p class="shortcut">Phím tắt <kbd>Ctrl</kbd><kbd>V</kbd> ở bất kỳ đâu</p>
+  </header>
+
+  <section class="paste-card" id="paste-card" aria-label="Dán link">
+    <form id="form">
+      <label class="field-label" for="url">Link video, bài đăng, album ảnh hoặc kênh TikTok</label>
+      <div class="inputrow">
+        <div class="inputwrap">
+          <span class="detected" id="detected" hidden></span>
+          <svg class="input-icon" id="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <input id="url" required type="url" autocomplete="off" spellcheck="false" placeholder="https://…">
+          <button class="smallbtn" type="button" id="paste">Dán</button>
+          <button class="smallbtn" type="button" id="clear" hidden aria-label="Xóa link">Xóa</button>
+        </div>
+        <button class="primary" id="submit" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg>
+          <span id="submit-label">Tải về</span>
+        </button>
+      </div>
+    </form>
+    <p class="hintline">
+      <span id="platform-note">Tự nhận diện 11 nền tảng từ link bạn dán · dán là tự lấy thông tin</span>
+      <span class="hint-sub" id="link-help">File lưu vào thư mục Downloads của trình duyệt.</span>
+    </p>
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <div class="loading" id="loading" role="status" hidden>
+      <span class="skel skel-thumb" aria-hidden="true"></span>
+      <span class="skel-lines" aria-hidden="true"><span class="skel"></span><span class="skel short"></span></span>
+      <span class="loading-text"><span class="spinner" aria-hidden="true"></span>Đang lấy thông tin và các lựa chọn tải…</span>
+    </div>
+  </section>
+
+  <section id="result" class="result-screen" hidden aria-label="Kết quả phân tích">
+    <div class="result-topbar">
+      <button class="reset" id="reset" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Dán link khác</span>
+      </button>
+    </div>
+    <div class="result-grid">
+      <aside class="result-sidebar">
+        <div class="preview">
+          <img class="thumbnail" id="thumbnail" alt="Ảnh bìa video" referrerpolicy="no-referrer">
+          <div class="preview-body">
+            <div class="preview-top"><span class="chip platform-chip" id="result-platform"></span></div>
+            <h2 id="title" tabindex="-1"></h2>
+            <p class="channel" id="channel"></p>
+            <div class="stats">
+              <span class="chip" id="duration"></span>
+              <span class="chip" id="views" hidden></span>
+              <span class="chip" id="comments" hidden></span>
+            </div>
+            <p class="description" id="description" hidden></p>
+            <button class="expand" id="expand" type="button" aria-expanded="false" hidden>Xem thêm</button>
+          </div>
+        </div>
+      </aside>
+      <div class="result-main">
+        <h2 class="result-heading">Chọn định dạng</h2>
+        <div id="warning" class="warning" hidden></div>
+        <div class="tabs" role="tablist" aria-label="Loại file">
+          <button class="tab" id="video-tab" role="tab" aria-selected="true" aria-controls="options" type="button">Video</button>
+          <button class="tab" id="audio-tab" role="tab" aria-selected="false" aria-controls="options" type="button">Âm thanh</button>
+          <button class="tab" id="images-tab" role="tab" aria-selected="false" aria-controls="options" type="button" hidden>Ảnh / album</button>
+        </div>
+        <div class="options" id="options" role="tabpanel" aria-labelledby="video-tab"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bento" aria-label="Công cụ tải nội dung">
+    <button type="button" class="tile tile-wide" id="channel-toggle">
+      <span class="tile-top"><span class="kicker">HÀNG LOẠT</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      <b>Quét &amp; tải cả kênh TikTok</b>
+      <span class="muted">Xem toàn bộ video dạng lưới có ảnh bìa, lọc, chọn nhanh và tải hàng loạt.</span>
+    </button>
+    <a class="tile" id="shorts-tool" href="#url">
+      <span class="kicker">VIDEO DỌC</span>
+      <b>YouTube Shorts → MP4</b>
+      <span class="muted">Dán link Shorts, tải chất lượng cao nhất.</span>
+    </a>
+    <a class="tile" id="audio-tool" href="#url">
+      <span class="kicker">ÂM THANH</span>
+      <b>YouTube → MP3 / M4A</b>
+      <span class="muted">Mở sẵn tab Âm thanh khi có kết quả.</span>
+    </a>
+    <div class="tile tile-platforms">
+      <span class="kicker">NỀN TẢNG</span>
+      <div class="platform-chips" id="platform-status"></div>
+      <span class="mono dim small"><span class="dot ok"></span> đã kiểm thử · <span class="dot"></span> thử nghiệm</span>
+    </div>
+  </section>
+
+  <section class="panel channel-box" id="channel-box" hidden aria-labelledby="channel-heading">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">HÀNG LOẠT</div>
+        <h2 id="channel-heading">Quét kênh TikTok</h2>
+      </div>
+      <form id="channel-form" class="channel-form">
+        <label class="sr" for="channel-url">Link kênh TikTok</label>
+        <div class="channel-inputwrap">
+          <input id="channel-url" type="url" required placeholder="Dán link kênh: https://www.tiktok.com/@tenkenh" spellcheck="false" autocomplete="off">
+          <button class="smallbtn" id="channel-clear-url" type="button" hidden aria-label="Xóa link kênh và làm mới">Xóa</button>
+        </div>
+        <button class="primary" id="channel-scan" type="submit">Quét kênh</button>
+      </form>
+    </div>
+
+    <div id="channel-empty" class="channel-empty">
+      <p>Dán link kênh dạng <span class="mono">tiktok.com/@tenkenh</span> rồi bấm Quét. Video hiện dần ngay khi tìm thấy, bạn có thể chọn trước khi quét xong.</p>
+    </div>
+
+    <div id="channel-results" hidden>
+      <div class="channel-card">
+        <span class="avatar" id="channel-avatar" aria-hidden="true">@</span>
+        <div class="channel-id">
+          <strong id="channel-user"></strong>
+          <span id="channel-progress" role="status" class="muted small"></span>
+        </div>
+        <div class="statgroup">
+          <span class="stat"><b id="ch-found">0</b><span>bài tìm thấy</span></span>
+          <span class="stat"><b id="ch-done">0</b><span>đã tải</span></span>
+          <span class="stat"><b id="ch-err">0</b><span>lỗi / bỏ qua</span></span>
+        </div>
+        <button class="ghost danger" id="channel-forget" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>
+          <span>Xóa kênh đã quét</span>
+        </button>
+        <div class="scanbar" id="channel-scanbar" hidden><span></span></div>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="Lọc và chọn video">
+        <label class="sr" for="channel-search">Tìm video</label>
+        <div class="searchbox">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="channel-search" type="search" placeholder="Tìm theo tiêu đề, hashtag…">
+        </div>
+        <div class="segmented" role="group" aria-label="Trạng thái" id="channel-filter">
+          <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" data-filter="todo" aria-pressed="false">Chưa tải</button>
+          <button type="button" data-filter="done" aria-pressed="false">Đã tải</button>
+          <button type="button" data-filter="error" aria-pressed="false">Lỗi</button>
+        </div>
+        <label class="sortlabel">Sắp xếp
+          <select id="channel-sort">
+            <option value="new">Mới nhất</option>
+            <option value="old">Cũ nhất</option>
+            <option value="views">Nhiều lượt xem</option>
+          </select>
+        </label>
+        <span class="toolbar-spacer"></span>
+        <label class="checkbtn"><input type="checkbox" id="channel-all"> Chọn tất cả</label>
+        <button type="button" class="ghost" id="channel-newest">10 bài mới nhất</button>
+      </div>
+      <p class="tip">Mẹo: giữ <kbd>Shift</kbd> rồi bấm để chọn cả một dải · bài ảnh không có video sẽ được bỏ qua</p>
+
+      <div class="vgrid" id="channel-list"></div>
+      <button type="button" class="ghost more" id="channel-more" hidden></button>
+
+      <div class="actionbar" id="channel-bar">
+        <div class="actionbar-info">
+          <strong id="channel-count"></strong>
+          <span class="muted small" id="channel-sub">Video lưu trong thư mục ứng dụng · gom ZIP 100 video / file</span>
+          <div class="track slim" id="channel-track" hidden><div class="fill" id="channel-fill"></div></div>
+        </div>
+        <div class="actionbar-btns">
+          <div class="zips" id="channel-zips"></div>
+          <button class="ghost" id="channel-folder" type="button">Mở thư mục</button>
+          <button class="ghost danger" id="channel-retry" type="button" hidden></button>
+          <button class="ghost" id="channel-clear-sel" type="button" hidden>Bỏ chọn</button>
+          <button class="ghost" id="channel-stop" type="button" hidden>Dừng</button>
+          <button class="primary" id="channel-download" type="button" disabled>Chọn video để tải</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel history-section" id="history-section" aria-labelledby="history-heading">
+    <div class="panel-head">
+      <h2 id="history-heading">Gần đây</h2>
+      <div class="head-actions">
+        <button class="ghost" id="folder" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Mở thư mục</span>
+        </button>
+        <button class="ghost danger" id="history-clear" type="button" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>
+          <span>Xóa lịch sử</span>
+        </button>
+      </div>
+    </div>
+    <div class="historylist" id="history"></div>
+    <button type="button" class="ghost more" id="history-more" hidden></button>
+    <p class="muted small history-note">Xóa lịch sử chỉ ẩn danh sách, file đã tải vẫn nằm trong thư mục.</p>
+  </section>
+
+  <section class="twocol" aria-label="Hướng dẫn và hỏi đáp">
+    <div class="panel" id="how">
+      <h2>3 bước, không cần đọc</h2>
+      <ol class="steps-list">
+        <li><span class="num">01</span>Dán link, nền tảng tự nhận diện.</li>
+        <li><span class="num">02</span>Chọn định dạng: MP4, MP3 hoặc ảnh / album ZIP.</li>
+        <li><span class="num">03</span>File tự tải qua trình duyệt; có nút Lưu file để tải lại.</li>
+      </ol>
+    </div>
+    <div class="panel" id="faq">
+      <h2>Câu hỏi thường gặp</h2>
+      <div class="faq-list">
+        <details>
+          <summary><span>File tải về nằm ở đâu?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p>File được tải qua trình duyệt, thường nằm trong thư mục Downloads (Tải xuống). Nếu trình duyệt hỏi vị trí lưu, bạn có thể chọn thư mục khác. Bản gốc vẫn được lưu trong thư mục downloads của ứng dụng.</p>
+        </details>
+        <details>
+          <summary><span>Có tải được video 1080p hay 4K không?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p>Danh sách chất lượng được lấy từ video gốc. Bạn chỉ thấy những lựa chọn bộ tải nhận được; video có độ phân giải thấp sẽ không có các mức cao hơn.</p>
+        </details>
+        <details>
+          <summary><span>Tại sao phải chờ xử lý trước khi lưu file?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p>Một số nền tảng cung cấp hình và tiếng riêng. Ứng dụng cần tải và ghép chúng thành MP4, hoặc chuyển âm thanh sang MP3, trước khi gửi file sang trình duyệt.</p>
+        </details>
+        <details>
+          <summary><span>Vì sao một số video không tải được?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p>Video riêng tư, bị xóa, giới hạn truy cập hoặc yêu cầu đăng nhập có thể không tải được. Bạn có thể thử lại hoặc kiểm tra xem bài có xem công khai trên nền tảng hay không.</p>
+        </details>
+        <details>
+          <summary><span>"Thử nghiệm" nghĩa là gì?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p>Đã có bộ xử lý nhưng chưa xác nhận tải được với link thực tế của bạn. Không đảm bảo mọi bài hoặc mọi mức chất lượng đều khả dụng. Ảnh / album tối đa 100 tệp mỗi bài.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>Media Local</span>
+    <span>Chạy cục bộ · không cần tài khoản</span>
+  </footer>
+</main>
+</div>
+
+<script>
+const token='__TOKEN__',$=s=>document.querySelector(s);let preferredType='video',platformList=[];const group=o=>o.mode==='mp4'?'video':['image','album'].includes(o.mode)?'images':'audio';const modes={mp4:'MP4',mp3:'MP3',m4a:'M4A',image:'JPG',album:'ZIP'};let analysis=null,tabMode='video',generation=0,bindings={},lastJobs=[],seen=new Set(),lastSignature='',historyExpanded=false;
+const statuses={queued:'Đang chờ',downloading:'Đang tải',processing:'Đang ghép / chuyển đổi',done:'Hoàn tất',error:'Tải thất bại',cancelled:'Đã dừng'};
+function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+function showError(text){const n=$('#notice');n.hidden=!text;n.textContent=text||'';}
+
+
+async function request(path,data){const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':token},body:JSON.stringify(data)});let v;try{v=await r.json()}catch{throw Error('Mất kết nối ứng dụng. Hãy mở lại ứng dụng rồi tải lại trang.')}if(!r.ok)throw Error(v.error||'Không thể thực hiện.');return v}
+const duration=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+const size=n=>n?'≈ '+(n/1048576).toFixed(2)+' MB':'Dung lượng chưa xác định';
+$('#expand').onclick=()=>{const expanded=$('#description').classList.toggle('expanded');$('#expand').textContent=expanded?'Thu gọn':'Xem thêm';$('#expand').setAttribute('aria-expanded',expanded)};
+$('#shorts-tool').onclick=e=>{e.preventDefault();preferredType='video';$('#url').focus()};$('#audio-tool').onclick=e=>{e.preventDefault();preferredType='audio';if(analysis)switchTab('audio');$('#url').focus()};
+function isChannelUrl(url){try{const u=new URL(url);return['tiktok.com','www.tiktok.com'].includes(u.hostname)&&/^\/@[\w.-]+\/?$/.test(u.pathname)}catch{return false}}
+function platformFor(url){try{const h=new URL(url).hostname.toLowerCase();return platformList.find(p=>p.domains.some(d=>h===d||h.endsWith('.'+d)))}catch{return null}}
+function choosePlatform(p){$('#platform-note').textContent=p.name+' · '+p.types+' · '+p.status;$('#link-help').textContent=p.note}
+function setDetected(text){const d=$('#detected');d.hidden=!text;d.textContent=text||'';$('#input-icon').style.display=text?'none':'';$('#paste-card').classList.toggle('is-detected',!!text)}
+async function loadPlatforms(){try{platformList=await request('/api/platforms');const list=$('#platform-status');for(const p of platformList){const c=el('span',null,'pchip');c.title=p.name+' · '+p.types+' · '+p.status;c.append(el('span',null,'dot'+(p.status==='Đã kiểm thử'?' ok':'')),document.createTextNode(p.name));list.append(c)}if($('#url').value)$('#url').oninput()}catch(e){showError(e.message)}}
+$('#url').oninput=()=>{const v=$('#url').value.trim();$('#paste').hidden=!!v;$('#clear').hidden=!v;if(!v){generation++;analysis=null;bindings={};$('#result').hidden=true;$('#loading').hidden=true;$('#submit').disabled=false;showError('');$('#platform-note').textContent='Tự nhận diện 11 nền tảng từ link bạn dán · dán là tự lấy thông tin';$('#link-help').textContent='File lưu vào thư mục Downloads của trình duyệt.'}if(isChannelUrl(v)){setDetected('Kênh TikTok');$('#submit-label').textContent='Quét kênh';$('#platform-note').textContent='Link kênh TikTok · quét toàn bộ bài công khai rồi chọn video để tải';$('#link-help').textContent='';return}$('#submit-label').textContent='Tải về';const p=platformFor(v);setDetected(p?p.name:'');if(p)choosePlatform(p)};
+function autoGo(){const v=$('#url').value.trim();if(v&&(platformFor(v)||isChannelUrl(v)))$('#form').requestSubmit()}
+$('#url').addEventListener('paste',()=>setTimeout(()=>{$('#url').oninput();autoGo()},0));
+document.addEventListener('paste',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;const text=(e.clipboardData?.getData('text')||'').trim();if(!/^https?:\/\//i.test(text))return;e.preventDefault();$('#url').value=text;$('#url').oninput();window.scrollTo({top:0,behavior:'smooth'});autoGo()});
+$('#paste').onclick=async()=>{try{$('#url').value=await navigator.clipboard.readText();$('#url').oninput();$('#url').focus();autoGo()}catch{showError('Hãy nhấn Ctrl + V trong ô link để dán.');$('#url').focus()}};
+$('#clear').onclick=()=>{$('#url').value='';$('#url').oninput();$('#url').focus()};
+$('#form').onsubmit=async e=>{e.preventDefault();const g=++generation;analysis=null;bindings={};lastSignature='';$('#result').hidden=true;$('#loading').hidden=false;$('#submit').disabled=true;showError('');try{const start=await request('/api/analyze',{url:$('#url').value.trim()});let data;do{await new Promise(r=>setTimeout(r,1000));if(g!==generation)return;data=await request('/api/analysis/'+start.id)}while(data.status==='loading');if(data.status==='error')throw Error(data.detail);analysis=data;tabMode=data.options.some(o=>group(o)===preferredType)?preferredType:data.options.some(o=>group(o)==='video')?'video':data.options.some(o=>group(o)==='images')?'images':'audio';$('#result-platform').textContent=data.platform_name||'YouTube';$('#title').textContent=data.title;$('#channel').textContent=data.channel;$('#channel').dataset.initial=(data.channel||'Y').charAt(0).toUpperCase();$('#description').textContent=data.description||'';$('#description').hidden=!data.description;$('#description').classList.remove('expanded');$('#expand').hidden=!data.description;$('#expand').textContent='Xem thêm';$('#expand').setAttribute('aria-expanded','false');const compact=new Intl.NumberFormat('vi',{notation:'compact',maximumFractionDigits:1});$('#views').hidden=!Number.isFinite(data.views);$('#views').textContent=Number.isFinite(data.views)?compact.format(data.views)+' lượt xem':'';$('#comments').hidden=!Number.isFinite(data.comments);$('#comments').textContent=Number.isFinite(data.comments)?data.comments+' bình luận':'';$('#duration').textContent=duration(data.duration);$('#duration').hidden=!data.duration;$('#thumbnail').hidden=!data.thumbnail;if(data.thumbnail)$('#thumbnail').src=data.thumbnail;$('#warning').textContent=data.warning;$('#warning').hidden=!data.warning;$('#video-tab').textContent='Video '+data.options.filter(o=>o.mode==='mp4').length;$('#audio-tab').textContent='Âm thanh '+data.options.filter(o=>group(o)==='audio').length;$('#images-tab').textContent='Ảnh '+(data.image_count||0);$('#images-tab').hidden=!data.options.some(o=>group(o)==='images');$('#result').hidden=false;renderOptions();$('#title').focus();$('#result').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){if(g===generation)showError(e.message)}finally{if(g===generation){$('#loading').hidden=true;$('#submit').disabled=false}}};
+function switchTab(value){tabMode=value;lastSignature='';renderOptions()}
+$('#video-tab').onclick=()=>switchTab('video');$('#audio-tab').onclick=()=>switchTab('audio');$('#images-tab').onclick=()=>switchTab('images');
+for(const id of ['#video-tab','#audio-tab','#images-tab'])$(id).onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const tabs=['video','audio',...(!$('#images-tab').hidden?['images']:[])];const i=tabs.indexOf(tabMode);switchTab(e.key==='Home'?tabs[0]:e.key==='End'?tabs[tabs.length-1]:tabs[(i+(e.key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length]);$('#'+tabMode+'-tab').focus()}};
+function renderOptions(){if(!analysis)return;const relevant=analysis.options.filter(o=>group(o)===tabMode).sort((a,b)=>(b.mode==='album')-(a.mode==='album'));const signature=JSON.stringify([tabMode,bindings,relevant.map(o=>lastJobs.find(j=>j.id===bindings[o.id]))]);if(signature===lastSignature)return;lastSignature=signature;
+$('#video-tab').setAttribute('aria-selected',tabMode==='video');$('#audio-tab').setAttribute('aria-selected',tabMode==='audio');$('#video-tab').tabIndex=tabMode==='video'?0:-1;$('#audio-tab').tabIndex=tabMode==='audio'?0:-1;$('#images-tab').setAttribute('aria-selected',tabMode==='images');$('#images-tab').tabIndex=tabMode==='images'?0:-1;$('#options').setAttribute('aria-labelledby',tabMode+'-tab');const box=$('#options');box.replaceChildren();if(!relevant.length)box.append(el('p','Không có lựa chọn tải cho loại file này.','subtle'));
+relevant.forEach((o,index)=>{const row=el('article',null,'option'+(index===0?' is-best':'')),head=el('div',null,'optionhead'),description=el('div'),name=el('div',o.label,'optiontitle');name.append(el('span',modes[o.mode]||o.mode.toUpperCase(),'tag'));if(index===0&&relevant.length>1)name.append(el('span','Đề xuất','tag tag-best'));description.append(name,el('div',(o.mode==='mp4'?'MP4'+(o.quality?' · '+(o.quality>=2160?'4K':o.quality>=1440?'2K':o.quality>=1080?'FHD':o.quality>=720?'HD':'SD'):''):o.mode==='mp3'?'MP3 · 192 kbps':o.mode==='m4a'?'M4A · Âm thanh gốc':o.note)+' · '+size(o.size),'optionmeta'));if(o.preview){const img=el('img',null,'album-thumb');img.src=o.preview;img.alt=o.label;img.loading='lazy';img.referrerPolicy='no-referrer';head.append(img)}head.append(description);description.className='option-description';const job=lastJobs.find(j=>j.id===bindings[o.id]);
+if(job?.status==='done'){const a=saveLink(job,'Lưu file');head.append(a)}else{const isRunning=job&&!['error','cancelled'].includes(job.status);const b=el('button',isRunning?statuses[job.status]:'Tải','download'+(isRunning?' is-active':'')+(index===0?' is-primary':''));b.type='button';b.setAttribute('aria-label','Tải về, '+o.label);b.disabled=!!isRunning;b.onclick=async()=>{b.disabled=true;showError('');try{const v=await request('/api/prepare',{analysis:analysis.id,option:o.id});bindings[o.id]=v.id;await refresh()}catch(e){showError(e.message);b.disabled=false}};head.append(b)}row.append(head);
+if(job){const p=el('div',null,'progressbox');if(['queued','downloading','processing'].includes(job.status)){const label=el('div',null,'progresslabel');const left=el('div',null,'progress-title');left.append(el('span','Đang tải và ghép file · '+(o.label||job.stage||statuses[job.status])));const right=el('div',null,'progress-actions');right.append(el('span',(job.status==='processing'?100:job.percent)+'%','progress-pct'));const cancel=el('button','Dừng','stop');cancel.type='button';cancel.onclick=async()=>{cancel.disabled=true;try{await request('/api/cancel',{id:job.id})}catch(e){showError(e.message)}};right.append(cancel);label.append(left,right);p.append(label);const track=el('div',null,'track'),fill=el('div',null,'fill');track.setAttribute('role','progressbar');track.setAttribute('aria-label','Tiến độ luồng đang tải');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',job.percent);fill.style.width=(job.status==='processing'?100:job.percent)+'%';track.append(fill);p.append(track);const steps=el('div',null,'steps');for(const text of ['Video','Âm thanh','Ghép file','Xong'])steps.append(el('span',text,(job.status==='processing'&&text==='Ghép file')||(job.stage?.includes('âm thanh')&&text==='Âm thanh')?'current':''));p.append(steps,el('div','File sẽ tải qua trình duyệt khi xong.','subtle'))}else if(job.status==='done'){p.append(el('div','✓ Đã lưu. File sẽ tải qua trình duyệt.','ready'),el('div','Nếu file chưa tự tải về, bấm “Lưu file”. File thường nằm trong thư mục Downloads của trình duyệt.','subtle'))}else p.append(el('div',job.detail||statuses[job.status],'notice'));if(job.warning?.includes('challenge'))p.append(el('p','YouTube có thể giới hạn một số định dạng của video này.','subtle'));row.append(p)}box.append(row)})}
+function saveLink(job,text='Lưu file',index=0){const a=el('a',text,'save');a.href='/files/'+job.id+'/'+index;a.download='';a.setAttribute('aria-label','Lưu file, '+(job.label||job.mode.toUpperCase()));return a}
+function autoSave(job){if(seen.has(job.id))return;seen.add(job.id);const a=saveLink(job);a.hidden=true;document.body.append(a);a.click();setTimeout(()=>a.remove(),1000)}
+function emptyHistoryState(){const box=el('div',null,'history-empty');box.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l3-4h12l3 4v13H3z"/><path d="M3 7h18"/><path d="M9 12h6"/></svg>';box.append(el('strong','Chưa có file nào'),el('p','Các file bạn tải sẽ hiện ở đây để lưu lại nhanh.','subtle'));return box}
+async function hideHistory(id){try{await request('/api/history-clear',id?{id}:{});$('#history').dataset.signature='';await refresh()}catch(e){showError(e.message)}}
+$('#history-clear').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử "Gần đây"? File đã tải vẫn được giữ trong thư mục.'))hideHistory()};
+$('#history-more').onclick=()=>{historyExpanded=!historyExpanded;$('#history').dataset.signature='';refresh()};
+async function refresh(){try{lastJobs=await request('/api/jobs');for(const id of Object.values(bindings)){const job=lastJobs.find(j=>j.id===id);if(job?.status==='done')autoSave(job)}renderOptions();const active=lastJobs.filter(j=>['queued','downloading','processing'].includes(j.status)).length;$('#active-count').hidden=!active;$('#active-count').textContent=active;const visible=lastJobs.filter(j=>!j.hidden);$('#history-clear').disabled=!visible.some(j=>['done','error','cancelled'].includes(j.status));const history=$('#history');const sig=JSON.stringify([historyExpanded,visible.map(j=>[j.id,j.status,j.files,j.percent])]);if(history.dataset.signature===sig)return;history.dataset.signature=sig;history.replaceChildren();const jobs=visible.slice().reverse();const limit=historyExpanded?jobs.length:8;$('#history-more').hidden=jobs.length<=8;$('#history-more').textContent=historyExpanded?'Thu gọn':'Hiện tất cả ('+jobs.length+')';if(!jobs.length){history.append(emptyHistoryState())}for(const j of jobs.slice(0,limit)){const row=el('div',null,'historyitem');const icon=el('span',modes[j.mode]||j.mode.toUpperCase(),'historyitem-badge');const left=el('div',null,'historyitem-info');left.append(el('span',j.title,'historyitem-title'),el('span',(j.platform?j.platform.charAt(0).toUpperCase()+j.platform.slice(1)+' · ':'')+statuses[j.status]+(['downloading'].includes(j.status)?' '+(j.percent||0)+'%':''),'historyitem-meta st-'+j.status));row.append(icon,left);const actions=el('div',null,'historyitem-actions');if(j.status==='done')for(let i=0;i<j.files.length;i++){const a=saveLink(j,j.files.length>1?'File '+(i+1):'Lưu file',i);actions.append(a)}if(['done','error','cancelled'].includes(j.status)){const x=el('button',null,'iconbtn');x.type='button';x.setAttribute('aria-label','Xóa khỏi lịch sử: '+j.title);x.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';x.onclick=()=>hideHistory(j.id);actions.append(x)}row.append(actions);history.append(row)}}catch(e){showError('Không kết nối được ứng dụng local. Hãy mở lại ứng dụng rồi tải lại trang.')}}
+$('#reset').onclick=()=>{generation++;analysis=null;bindings={};$('#result').hidden=true;$('#loading').hidden=true;$('#submit').disabled=false;$('#url').value='';$('#url').oninput();showError('');$('#url').focus()};
+$('#folder').onclick=async()=>{try{await request('/api/open-folder',{})}catch(e){showError(e.message)}};
+loadPlatforms();refresh();setInterval(refresh,1500);
+</script>
+<script src="/assets/channel.js"></script>
+</body>
+</html>

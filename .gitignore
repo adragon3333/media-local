@@ -1,0 +1,14 @@
+# Môi trường & cache
+.venv/
+__pycache__/
+*.pyc
+
+# Dữ liệu riêng trên máy (không đưa lên git)
+cookies/
+downloads/
+jobs.json
+channels.json
+*.tmp
+
+# File chạy nặng (tải riêng, xem HUONG-DAN.txt)
+runtime/

@@ -1,0 +1,16 @@
+DOUYIN - DA KIEM THU VIDEO
+
+Dan link video, link chia se v.douyin.com hoac link co modal_id vao o chinh.
+Chon muc chat luong va bam Tai ve. File tu tai qua Chrome, co nut Luu file.
+
+Da kiem thu dung link nguoi dung gui:
+https://www.douyin.com/jingxuan?modal_id=7704584809766505754
+Bo tai nhan duoc 576p, 720p, 1080p, 1440p va 2160p.
+Da tai that ban 1080p va xac nhan file co ca hinh va tieng.
+Chua kiem thu tai 4K hoac album anh thuc te.
+
+Khi Douyin khong tra du lieu HTTP, ung dung thu phien Chrome rieng,
+khong doc cookie hay tai khoan trong Chrome hang ngay cua nguoi dung.
+Yeu cau Google Chrome da cai tren may. Khong can cai them extension.
+Neu nen tang yeu cau xac minh / dang nhap, mot so bai van co the khong tai duoc.
+Album anh van o trang thai thu nghiem cho den khi co link kiem thu thuc te.

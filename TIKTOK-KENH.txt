@@ -1,0 +1,23 @@
+QUET VA TAI KENH TIKTOK
+
+1. Mo http://127.0.0.1:8765
+2. Bam 'Quet & tai toan bo kenh TikTok'.
+3. Dan https://www.tiktok.com/@tenkenh va bam Quet kenh.
+   Cung co the dan link kenh vao o link chinh de chuyen sang luong quet kenh.
+4. Cho danh sach ket thuc. Chon tat ca hoac tung video.
+5. Bam Tai video da chon. Video duoc xu ly lan luot, khong gioi han so video.
+6. Xong, bam Mo thu muc tai hoac Luu ZIP. Moi ZIP chua toi da 100 video.
+
+Nut Dung hoat dong cho ca quet va tai. Video da tai xong van duoc giu.
+Chon lai cac muc de tai tiep / thu lai. Video da xong duoc bo qua.
+Danh sach va lich su duoc luu trong channels.json va jobs.json.
+Sau khi tat ung dung trong luc tai, can chon lai de tiep tuc.
+
+Pham vi: video cong khai TikTok tra ve cho kenh. Anh/slideshow khong duoc
+chuyen thanh video trong luong nay. Bai anh khong co video se bao bo qua.
+Video rieng tu, da xoa, hoac bi TikTok an khong the bao dam phat hien duoc.
+Trang thai ket thuc danh sach chi phan anh phan hoi cua TikTok, khong phai
+cam ket tat ca bai cua tai khoan deu duoc TikTok tra ve.
+
+Kiem thu: kenh @minifilmcine tra ve 104 bai; da tai 2 video tu danh sach,
+dong goi ZIP va tai ZIP qua Chrome thanh cong.

@@ -1,0 +1,32 @@
+FACEBOOK - BO XU LY RIENG CUA UNG DUNG
+
+Facebook khong con goi yt-dlp de phan tich hoac tai tep.
+Khong su dung FDown hay API cua dich vu tai ho.
+Khong doc tai khoan/cookies cua Chrome ca nhan.
+
+Luong xu ly:
+1. Nhan dien ID video, giai link chia se Facebook.
+2. Doc du lieu phat tu trang Facebook chinh thuc.
+3. Neu HTML ban dau thieu du lieu, mo Chrome an danh chay nen,
+   doc trang va phan hoi GraphQL do Facebook tu gui cho trinh phat.
+   Thu them trang trinh phat nhung chinh thuc cua Facebook.
+4. Chi chap nhan media gan voi dung ID video nguoi dung yeu cau.
+5. Doc MP4 va DASH dang tep day du (hinh/tieng rieng).
+6. Tai truc tiep tu Facebook/CDN ve may; FFmpeg local ghep/chuyen doi.
+
+Ma: facebook_native.py, facebook_browser.py.
+Kiem thu hoi quy: test_facebook_native.py.
+
+DA KIEM THU TAI THAT:
+https://www.facebook.com/reel/1486512023438522
+MP4 1080 x 1920, 18.2 giay, co hinh va tieng.
+
+CHUA XU LY DUOC:
+https://www.facebook.com/reel/4631138073810671
+Facebook tra man hinh yeu cau dang nhap trong phien an danh;
+chua thu duoc luong phat cua dung video sau cac duong truy cap da thu.
+Day la ket qua kiem thu, khong phai dieu kien chan do ung dung them vao.
+
+Thay the bo xu ly khong bao dam moi video se tai duoc.
+Khi Facebook khong tra du lieu cua video yeu cau, ung dung bao loi,
+khong lay video goi y hoac chuyen sang dich vu ben ngoai.
