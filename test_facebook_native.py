@@ -9,6 +9,26 @@ import facebook_native as fb
 
 
 class NativeFacebookTests(unittest.TestCase):
+    def test_provider_only_runs_after_native_failure(self):
+        expected = {'id': '123', 'formats': [{'url': 'native'}]}
+        with patch('platforms.get_response', side_effect=RuntimeError('no HTML')), \
+                patch('facebook_browser.extract_public_facebook', return_value=expected), \
+                patch('facebook_provider.extract_fdown') as provider:
+            self.assertEqual(fb.extract_facebook('https://www.facebook.com/reel/123'), expected)
+            provider.assert_not_called()
+        with patch('platforms.get_response', side_effect=RuntimeError('no HTML')), \
+                patch('facebook_browser.extract_public_facebook', side_effect=ValueError('no stream')), \
+                patch('facebook_provider.extract_fdown', return_value=expected) as provider:
+            self.assertEqual(fb.extract_facebook('https://www.facebook.com/reel/123'), expected)
+            provider.assert_called_once_with('https://www.facebook.com/reel/123', '123')
+
+    def test_provider_host_scope(self):
+        from facebook_provider import provider_url
+        self.assertIsNotNone(provider_url('https://fdown.vn/media/stream/token'))
+        self.assertIsNone(provider_url('https://dl.fdown.vn/s/token'))
+        self.assertIsNotNone(provider_url('https://dl.fdown.vn/s/token', redirected=True))
+        self.assertIsNone(provider_url('https://fdown.vn.evil.example/media/stream/token'))
+
     def test_recommendation_cannot_satisfy_requested_video(self):
         document = {'id': '123', 'related': {'id': '456', 'browser_native_hd_url': 'https://video.fbcdn.net/other.mp4'}}
         self.assertIsNone(fb.parse_documents([document], '123', 'https://www.facebook.com/reel/123'))

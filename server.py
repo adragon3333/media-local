@@ -19,6 +19,7 @@ from platforms import PLATFORMS, BY_ID, detect_platform, validate_url, extract_m
 from channels import ChannelManager
 
 ROOT = Path(__file__).resolve().parent
+PORT = int(os.environ.get('MEDIA_LOCAL_PORT', '8766'))
 DEST = ROOT / 'downloads'
 DEST.mkdir(exist_ok=True)
 TOKEN = secrets.token_urlsafe(32)
@@ -128,7 +129,7 @@ def analyze(key, url):
                 platform=platform['id'], platform_name=platform['name'], image_count=len(info.get('_images') or []),
                 description=(info.get('description') or '')[:1200],
                 views=info.get('view_count'), comments=info.get('comment_count'),
-                warning='YouTube có thể đang giới hạn một số chất lượng. Danh sách dưới đây là các lựa chọn bộ tải nhận được.' if any('challenge' in w for w in warnings) else '')
+                warning=info.get('_provider_warning') or ('YouTube có thể đang giới hạn một số chất lượng. Danh sách dưới đây là các lựa chọn bộ tải nhận được.' if any('challenge' in w for w in warnings) else ''))
     except Exception as exc:
         with LOCK:
             ANALYSES[key].update(status='error', detail=str(exc))
@@ -263,7 +264,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
-        if self.headers.get('Host') not in ('127.0.0.1:8765', 'localhost:8765'):
+        if self.headers.get('Host') not in (f'127.0.0.1:{PORT}', f'localhost:{PORT}'):
             return self.send_json({'error': 'Invalid host'}, 403)
         path = unquote(urlparse(self.path).path)
         if path == '/':
@@ -418,4 +419,4 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({'error': str(exc)}, 400)
 
 if __name__ == '__main__':
-    ThreadingHTTPServer(('127.0.0.1', 8765), Handler).serve_forever()
+    ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()

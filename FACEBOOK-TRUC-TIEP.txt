@@ -1,7 +1,8 @@
 FACEBOOK - BO XU LY RIENG CUA UNG DUNG
 
 Facebook khong con goi yt-dlp de phan tich hoac tai tep.
-Khong su dung FDown hay API cua dich vu tai ho.
+Uu tien tai truc tiep. Neu that bai, dung FDown du phong theo lua chon nguoi dung.
+Luc du phong, link video duoc gui den FDown va giao dien hien thong bao nguon.
 Khong doc tai khoan/cookies cua Chrome ca nhan.
 
 Luong xu ly:
@@ -14,19 +15,19 @@ Luong xu ly:
 5. Doc MP4 va DASH dang tep day du (hinh/tieng rieng).
 6. Tai truc tiep tu Facebook/CDN ve may; FFmpeg local ghep/chuyen doi.
 
-Ma: facebook_native.py, facebook_browser.py.
+Ma: facebook_native.py, facebook_browser.py, facebook_provider.py.
 Kiem thu hoi quy: test_facebook_native.py.
 
 DA KIEM THU TAI THAT:
 https://www.facebook.com/reel/1486512023438522
 MP4 1080 x 1920, 18.2 giay, co hinh va tieng.
 
-CHUA XU LY DUOC:
+DA KIEM THU QUA FDOWN DU PHONG:
 https://www.facebook.com/reel/4631138073810671
-Facebook tra man hinh yeu cau dang nhap trong phien an danh;
-chua thu duoc luong phat cua dung video sau cac duong truy cap da thu.
-Day la ket qua kiem thu, khong phai dieu kien chan do ung dung them vao.
+Bo tai truc tiep chua lay duoc luong; FDown tra MP4 720p va 360p.
+Da tai MP4 720 x 1280, 15.02 giay, co hinh va tieng qua API local.
+Chi hien cac muc tai truc tiep; chua tich hop cac muc Render cua FDown.
 
 Thay the bo xu ly khong bao dam moi video se tai duoc.
-Khi Facebook khong tra du lieu cua video yeu cau, ung dung bao loi,
-khong lay video goi y hoac chuyen sang dich vu ben ngoai.
+Khi ca bo tai truc tiep va FDown that bai, ung dung bao loi.
+Khong lay video goi y thay cho video duoc yeu cau.

@@ -170,7 +170,14 @@ def extract_facebook(url):
             return info
     except Exception:
         pass  # Browser playback data may be missing from initial HTML.
-    return extract_public_facebook(canonical, ident)
+    try:
+        return extract_public_facebook(canonical, ident)
+    except Exception as native_error:
+        from facebook_provider import extract_fdown
+        try:
+            return extract_fdown('https://www.facebook.com/reel/' + ident, ident)
+        except Exception as provider_error:
+            raise ValueError(str(native_error) + ' ' + str(provider_error)) from provider_error
 
 
 def download(info, selector, folder, mode, report, cancelled):
@@ -183,14 +190,16 @@ def download(info, selector, folder, mode, report, cancelled):
         for i, fmt in enumerate(selected):
             if cancelled():
                 raise RuntimeError('Đã dừng theo yêu cầu.')
-            url = media_url(fmt['url'])
+            from facebook_provider import provider_url
+            is_provider = info.get('_provider') == 'fdown'
+            url = provider_url(fmt['url']) if is_provider else media_url(fmt['url'])
             if not url:
                 raise ValueError('Luồng tải không thuộc Facebook/CDN.')
             path = folder / ('stream-' + str(i) + '.' + fmt['ext'])
             temp = path.with_suffix(path.suffix + '.part')
             paths.append(path)
             with get_response(url, info.get('http_headers'), stream=True) as response:
-                if media_url(response.url) is None:
+                if media_url(response.url) is None and not (is_provider and provider_url(response.url, redirected=True)):
                     raise ValueError('Nguồn tải chuyển hướng ra ngoài Facebook/CDN.')
                 ct = response.headers.get('Content-Type', '').lower()
                 if 'text/' in ct or 'json' in ct or 'html' in ct:
@@ -206,7 +215,7 @@ def download(info, selector, folder, mode, report, cancelled):
                         length += len(chunk)
                         percent = (i + (min(length / total, 1) if total else 0)) * 90 / len(selected)
                         report(status='downloading', percent=round(percent, 1),
-                            stage='Đang tải trực tiếp ' + ('âm thanh' if fmt.get('vcodec') == 'none' else 'video') + ' từ Facebook')
+                            stage='Đang tải qua FDown dự phòng' if is_provider else 'Đang tải trực tiếp ' + ('âm thanh' if fmt.get('vcodec') == 'none' else 'video') + ' từ Facebook')
                 if not length or (total and length != total):
                     raise ValueError('Luồng Facebook tải chưa đầy đủ. Hãy thử lại.')
             temp.replace(path)

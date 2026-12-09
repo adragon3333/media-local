@@ -1,7 +1,7 @@
 YOUTUBE LOCAL
 
 Nhấp đúp 'Mo ung dung.vbs' để mở giao diện. Không cần nhập lệnh terminal.
-Địa chỉ: http://127.0.0.1:8765
+Địa chỉ: http://127.0.0.1:8766
 
 Dán link một video và bấm Tải về để xem ảnh bìa, tên và các lựa chọn tải.
 Chọn chất lượng ở tab Video hoặc chọn M4A / MP3 ở tab Âm thanh.
@@ -16,7 +16,8 @@ Lịch sử được lưu trong jobs.json để giữ lại sau khi khởi độ
 Video riêng tư, nội dung bị giới hạn và yêu cầu đăng nhập có thể không tải được.
 
 Facebook dùng bộ đọc và tải riêng trong facebook_native.py / facebook_browser.py,
-không gọi yt-dlp hay dịch vụ tải hộ. Xem FACEBOOK-TRUC-TIEP.txt.
+không gọi yt-dlp. Nếu tải trực tiếp thất bại, dùng FDown dự phòng theo lựa chọn
+của bạn; giao diện hiện rõ khi dùng nguồn này. Xem FACEBOOK-TRUC-TIEP.txt.
 Các nền tảng khác dùng yt-dlp 2026.12.6 và bộ xử lý riêng tùy nền tảng.
 FFmpeg hệ thống dùng để ghép / chuyển đổi; Deno đi kèm cho YouTube.
 Mã download.py và license.md lấy từ:

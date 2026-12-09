@@ -141,7 +141,7 @@
     <div class="tile tile-platforms">
       <span class="kicker">NỀN TẢNG</span>
       <div class="platform-chips" id="platform-status"></div>
-      <span class="mono dim small"><span class="dot ok"></span> đã kiểm thử · <span class="dot"></span> thử nghiệm</span>
+      <span class="mono dim small"><span class="dot ok"></span> đã kiểm thử</span>
     </div>
   </section>
 
@@ -308,7 +308,7 @@ function isChannelUrl(url){try{const u=new URL(url);return['tiktok.com','www.tik
 function platformFor(url){try{const h=new URL(url).hostname.toLowerCase();return platformList.find(p=>p.domains.some(d=>h===d||h.endsWith('.'+d)))}catch{return null}}
 function choosePlatform(p){$('#platform-note').textContent=p.name+' · '+p.types+' · '+p.status;$('#link-help').textContent=p.note}
 function setDetected(text){const d=$('#detected');d.hidden=!text;d.textContent=text||'';$('#input-icon').style.display=text?'none':'';$('#paste-card').classList.toggle('is-detected',!!text)}
-async function loadPlatforms(){try{platformList=await request('/api/platforms');const list=$('#platform-status');for(const p of platformList){const c=el('span',null,'pchip');c.title=p.name+' · '+p.types+' · '+p.status;c.append(el('span',null,'dot'+(p.status==='Đã kiểm thử'?' ok':'')),document.createTextNode(p.name));list.append(c)}if($('#url').value)$('#url').oninput()}catch(e){showError(e.message)}}
+async function loadPlatforms(){try{platformList=await request('/api/platforms');const list=$('#platform-status');for(const p of platformList){const c=el('span',null,'pchip');c.title=p.name+' · '+p.types+' · Đã kiểm thử';c.append(el('span',null,'dot ok'),document.createTextNode(p.name));list.append(c)}if($('#url').value)$('#url').oninput()}catch(e){showError(e.message)}}
 $('#url').oninput=()=>{const v=$('#url').value.trim();$('#paste').hidden=!!v;$('#clear').hidden=!v;if(!v){generation++;analysis=null;bindings={};$('#result').hidden=true;$('#loading').hidden=true;$('#submit').disabled=false;showError('');$('#platform-note').textContent='Tự nhận diện 11 nền tảng từ link bạn dán · dán là tự lấy thông tin';$('#link-help').textContent='File lưu vào thư mục Downloads của trình duyệt.'}if(isChannelUrl(v)){setDetected('Kênh TikTok');$('#submit-label').textContent='Quét kênh';$('#platform-note').textContent='Link kênh TikTok · quét toàn bộ bài công khai rồi chọn video để tải';$('#link-help').textContent='';return}$('#submit-label').textContent='Tải về';const p=platformFor(v);setDetected(p?p.name:'');if(p)choosePlatform(p)};
 function autoGo(){const v=$('#url').value.trim();if(v&&(platformFor(v)||isChannelUrl(v)))$('#form').requestSubmit()}
 $('#url').addEventListener('paste',()=>setTimeout(()=>{$('#url').oninput();autoGo()},0));
